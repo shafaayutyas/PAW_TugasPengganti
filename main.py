@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title = "API KRS")
@@ -24,3 +24,10 @@ DATA = [
 def daftar(sks: int | None = None, batas: int = 13):
     hasil = [m for m in DATA if sks is None or m["sks"] == sks]
     return hasil[:batas]
+
+@app.get("/matkul/{kode}")
+def detail(kode: str):
+    for m in DATA:
+        if m["kode"] == kode:
+            return m
+    raise HTTPException(status_code=404, detail="Mata Kuliah tidak ditemukan")
