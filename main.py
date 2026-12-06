@@ -6,7 +6,7 @@ app = FastAPI(title = "API KRS")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=["http://localhost:5173"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -75,7 +75,10 @@ def update_matkul(kode: str, data: MatkulIn):
                             detail="Kode mata kuliah sudah terdaftar"
                         )
 
-            DATA[i] = data.model_dump()
+            data_baru = data.model_dump()
+            data_baru["id"] = m.get("id", i + 1)
+
+            DATA[i] = data_baru
             return DATA[i]
 
     raise HTTPException(
@@ -83,3 +86,17 @@ def update_matkul(kode: str, data: MatkulIn):
         detail="Mata kuliah tidak ditemukan"
     )
 
+@app.delete("/matkul/{kode}")
+def hapus_matkul(kode: str):
+    for i, m in enumerate(DATA):
+        if m["kode"] == kode:
+            matkul_dihapus = DATA.pop(i)
+            return {
+                "message": "Mata kuliah berhasil dihapus",
+                "data": matkul_dihapus
+            }
+
+    raise HTTPException(
+        status_code=404,
+        detail="Mata kuliah tidak ditemukan"
+    )
