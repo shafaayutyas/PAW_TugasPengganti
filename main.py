@@ -31,3 +31,7 @@ def detail(kode: str):
         if m["kode"] == kode:
             return m
     raise HTTPException(status_code=404, detail="Mata Kuliah tidak ditemukan")
+
+@app.get("/halo/{nama}")
+def sapaan(nama: str):
+    return {"message": f"Halo, {nama}! Selamat datang di API KRS."}
