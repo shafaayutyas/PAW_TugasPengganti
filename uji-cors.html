@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pengujian CORS</title>
+</head>
+<body>
+    <h2>Pengujian CORS FastAPI</h2>
+    <button onclick="ujiAPI()">Uji API</button>
+
+    <script>
+        async function ujiAPI() {
+            try {
+                const response = await fetch("http://127.0.0.1:8000/");
+                const data = await response.json();
+                console.log("Berhasil:", data);
+            } catch (error) {
+                console.error("Gagal:", error);
+            }
+        }
+    </script>
+</body>
+</html>
