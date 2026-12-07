@@ -1,0 +1,19 @@
+@"
+# React / Next.js
+node_modules/
+.next/
+out/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.env.*
+
+# Editor
+.vscode/
+"@ | Set-Content ".gitignore"
